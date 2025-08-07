@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My E-Portfolio - Skills</title>
+    <link rel="stylesheet" href="styles.css"> <!-- Link to external CSS -->
+    <style>
+        /* General Styles */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            text-align: center;
+        }
+
+        /* Navigation Bar */
+        nav {
+            background-color: #333;
+            padding: 10px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ffcc00;
+        }
+
+        /* Skills Section */
+        .section {
+            padding: 80px 20px;
+            margin-top: 50px;
+            background-color: #fff;
+        }
+
+        h2 {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .skills-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .skill {
+            width: 100%;
+            margin: 15px 0;
+        }
+
+        .skill p {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: left;
+        }
+
+        .progress-bar {
+            width: 100%;
+            background: #ddd;
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 0 5px rgba(0,0,0,0.2);
+        }
+
+        .progress {
+            height: 100%;
+            text-align: right;
+            padding-right: 10px;
+            line-height: 20px;
+            color: white;
+            font-weight: bold;
+            border-radius: 10px;
+            transition: width 1.5s ease-in-out;
+        }
+
+        /* Different Colors for Progress Bars */
+        .skill:nth-child(1) .progress { background: #4CAF50; width: 90%; }
+        .skill:nth-child(2) .progress { background: #2196F3; width: 85%; }
+        .skill:nth-child(3) .progress { background: #FF9800; width: 80%; }
+        .skill:nth-child(4) .progress { background: #673AB7; width: 75%; }
+        .skill:nth-child(5) .progress { background: #E91E63; width: 90%; }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="introduction.html">Introduction</a></li>
+            <li><a href="personal.html">Personal</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="referees.html">referees</a></li>
+        </ul>
+    </nav>
+
+    <!-- Skills Section -->
+    <section class="section" id="skills">
+        <h2>Skills & Competencies</h2>
+
+        <div class="skills-container">
+            <div class="skill">
+                <p>💻 VB.NET</p>
+                <div class="progress-bar">
+                    <div class="progress">90%</div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>🛢️ SQL & Database Management</p>
+                <div class="progress-bar">
+                    <div class="progress">85%</div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>📊 MS Access</p>
+                <div class="progress-bar">
+                    <div class="progress">80%</div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>🖥️ HTML, CSS & JavaScript</p>
+                <div class="progress-bar">
+                    <div class="progress">75%</div>
+                </div>
+            </div>
+
+            <div class="skill">
+                <p>🔧 Problem-Solving</p>
+                <div class="progress-bar">
+                    <div class="progress">90%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>

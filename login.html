@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Sign Up | My E-Portfolio</title>
+    <link rel="stylesheet" href="styles.css"> <!-- External CSS file -->
+    <style>
+        /* General Styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: url('images/background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        /* Navigation Bar */
+        nav {
+            width: 100%;
+            background-color: #333;
+            padding: 10px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            text-align: center;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav ul li {
+            display: inline;
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #ffcc00;
+        }
+
+        /* Form Container */
+        .form-container {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            width: 350px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.2);
+            margin-top: 100px;
+        }
+
+        .form-container h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .form-container label {
+            display: block;
+            font-weight: bold;
+            text-align: left;
+            margin-top: 10px;
+        }
+
+        .form-container input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        /* Show Password Checkbox */
+        .show-password {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 5px;
+        }
+
+        /* Login & Sign Up Buttons */
+        .btn {
+            background-color: #333;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            margin-top: 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #ffcc00;
+            color: #333;
+        }
+
+        /* Toggle Links */
+        .toggle-form {
+            margin-top: 15px;
+            cursor: pointer;
+            color: #007BFF;
+            text-decoration: none;
+        }
+
+        .toggle-form:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Menu -->
+    <nav>
+        <ul>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="introduction.html">Introduction</a></li>
+            <li><a href="personal.html">Personal</a></li>
+            <li><a href="skills.html">Skills</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="referees.html">referees</a></li>
+        </ul>
+    </nav>
+
+    <!-- Login Form -->
+    <div class="form-container" id="login-form">
+        <h2>Login</h2>
+        <form action="dashboard.html" method="POST">
+            <label for="login-email">Email:</label>
+            <input type="email" id="login-email" name="email" required>
+
+            <label for="login-password">Password:</label>
+            <input type="password" id="login-password" name="password" required>
+            
+            <!-- Show Password Checkbox -->
+            <div class="show-password">
+                <input type="checkbox" id="show-login-password">
+                <label for="show-login-password">Show Password</label>
+            </div>
+
+            <button type="submit" class="btn">Login</button>
+        </form>
+        <p>Don't have an account? <a class="toggle-form" onclick="toggleForm()">Sign Up</a></p>
+    </div>
+
+    <!-- Sign-Up Form -->
+    <div class="form-container" id="signup-form" style="display: none;">
+        <h2>Sign Up</h2>
+        <form action="register.html" method="POST">
+            <label for="signup-name">Full Name:</label>
+            <input type="text" id="signup-name" name="name" required>
+
+            <label for="signup-email">Email:</label>
+            <input type="email" id="signup-email" name="email" required>
+
+            <label for="signup-password">Password:</label>
+            <input type="password" id="signup-password" name="password" required>
+
+            <!-- Show Password Checkbox -->
+            <div class="show-password">
+                <input type="checkbox" id="show-signup-password">
+                <label for="show-signup-password">Show Password</label>
+            </div>
+
+            <button type="submit" class="btn">Sign Up</button>
+        </form>
+        <p>Already have an account? <a class="toggle-form" onclick="toggleForm()">Login</a></p>
+    </div>
+
+    <!-- JavaScript for Form Toggle and Show Password -->
+    <script>
+        function toggleForm() {
+            let loginForm = document.getElementById('login-form');
+            let signupForm = document.getElementById('signup-form');
+
+            if (loginForm.style.display === 'none') {
+                loginForm.style.display = 'block';
+                signupForm.style.display = 'none';
+            } else {
+                loginForm.style.display = 'none';
+                signupForm.style.display = 'block';
+            }
+        }
+
+        // Show/Hide Password Function
+        document.getElementById('show-login-password').addEventListener('change', function () {
+            let passwordField = document.getElementById('login-password');
+            passwordField.type = this.checked ? 'text' : 'password';
+        });
+
+        document.getElementById('show-signup-password').addEventListener('change', function () {
+            let passwordField = document.getElementById('signup-password');
+            passwordField.type = this.checked ? 'text' : 'password';
+        });
+    </script>
+
+</body>
+</html>
